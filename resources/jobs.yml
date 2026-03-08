@@ -1,0 +1,23 @@
+resources:
+  jobs:
+    nyc_taxi_daily_job:
+      name: "nyc-taxi-daily-${bundle.target}"
+      tasks:
+        - task_key: download_raw
+          spark_python_task:
+            python_file: src/ingestion/download_tlc.py
+            parameters:
+              - "--raw-base-path"
+              - "${var.raw_base_path}"
+              - "--month"
+              - "${var.month}"
+          new_cluster:
+            spark_version: "14.3.x-scala2.12"
+            node_type_id: "i3.xlarge"
+            num_workers: 1
+
+        - task_key: run_dlt
+          depends_on:
+            - task_key: download_raw
+          pipeline_task:
+            pipeline_id: "${resources.pipelines.nyc_taxi_dlt_pipeline.id}"

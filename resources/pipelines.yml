@@ -1,0 +1,13 @@
+resources:
+  pipelines:
+    nyc_taxi_dlt_pipeline:
+      name: "nyc-taxi-dlt-${bundle.target}"
+      target: "${var.schema}"
+      catalog: "${var.catalog}"
+      libraries:
+        - file:
+            path: pipelines/nyc_taxi_dlt.py
+      configuration:
+        raw_base_path: "${var.raw_base_path}"
+      development: true
+      channel: "CURRENT"

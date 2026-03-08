@@ -1,0 +1,15 @@
+bundle:
+  name: nyc_taxi_databricks_lakehouse
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    default: true
+    workspace: {}
+    variables:
+      catalog: main
+      schema: nyc_taxi_dev
+      raw_base_path: dbfs:/tmp/nyc_taxi/raw
+      month: "2024-01"
